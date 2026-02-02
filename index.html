@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Wife Khushi ❤️</title>
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  font-family:sans-serif;
+  background:linear-gradient(#ff4d6d,#ff8fab);
+  color:white;
+  text-align:center;
+}
+.card{
+  position:relative;
+  z-index:2;
+  margin:60px auto;
+  width:340px;
+  padding:25px;
+  border-radius:30px;
+  background:rgba(0,0,0,0.4);
+}
+.big{font-size:110px;}
+button{
+  padding:14px 26px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+}
+.type{
+  margin-top:10px;
+  font-size:18px;
+  line-height:1.4;
+  font-weight:bold;
+}
+.rain{
+  position:fixed;
+  top:-60px;
+  font-size:32px;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(120vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="big">🌹</div>
+  <h2>Rose Day</h2>
+
+  <div class="type" id="type"></div>
+
+  <button onclick="startSurprise()">🎁 Surprise</button>
+</div>
+
+<script>
+// 💬 FULL MESSAGE
+let msg = "I love you Khushi ❤️\nTum meri zindagi ka sabse khubsurat hissa ho.\nHar din, har pal sirf tum.\nMeri pyari patni, hamesha meri ❤️";
+let i=0;
+let typeBox=document.getElementById("type");
+
+function typing(){
+  if(i<msg.length){
+    typeBox.innerHTML += msg[i]=="\n" ? "<br>" : msg[i];
+    i++;
+    setTimeout(typing,80);
+  }
+}
+typing();
+
+// 🌹 HEAVY RAIN
+function startSurprise(){
+  for(let j=0;j<90;j++){
+    let d=document.createElement("div");
+    d.className="rain";
+    d.innerHTML="🌹";
+    d.style.left=Math.random()*100+"vw";
+    d.style.animationDuration=(2+Math.random()*4)+"s";
+    document.body.appendChild(d);
+    setTimeout(()=>d.remove(),6000);
+  }
+}
+</script>
+
+</body>
+</html>
